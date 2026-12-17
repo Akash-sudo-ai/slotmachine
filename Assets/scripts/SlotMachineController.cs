@@ -119,15 +119,20 @@ public class SlotMachineController : MonoBehaviour
         if (reelSpinAudio != null)
             reelSpinAudio.Stop();
 
-        // Get results using original ResultIndex logic.
-        int result1 = reels[0].ResultIndex;
-        int result2 = reels[1].ResultIndex;
-        int result3 = reels[2].ResultIndex;
+        // Get actual selected sprites.
+        Sprite result1 = reels[0].ResultSprite;
+        Sprite result2 = reels[1].ResultSprite;
+        Sprite result3 = reels[2].ResultSprite;
 
-        Debug.Log("RESULTS: " + result1 + ", " + result2 + ", " + result3);
+        Debug.Log(
+            "RESULTS: " +
+            (result1 != null ? result1.name : "NULL") + ", " +
+            (result2 != null ? result2.name : "NULL") + ", " +
+            (result3 != null ? result3.name : "NULL")
+        );
 
-        // Original jackpot comparison.
-        if (result1 >= 0 &&
+        // Compare actual sprite references.
+        if (result1 != null &&
             result1 == result2 &&
             result2 == result3)
         {

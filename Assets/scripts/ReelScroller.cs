@@ -22,7 +22,9 @@ public class ReelScroller : MonoBehaviour
     private bool spinning;
 
     public bool IsSpinning => spinning;
+
     public int ResultIndex { get; private set; } = -1;
+    public Sprite ResultSprite { get; private set; }
 
     void Start()
     {
@@ -74,13 +76,14 @@ public class ReelScroller : MonoBehaviour
     {
         spinning = true;
         ResultIndex = -1;
+        ResultSprite = null;
 
-        // Each reel gets an independent stopping delay.
+        // Independent stopping delay.
         yield return new WaitForSeconds(
             Random.Range(0f, randomStopDelay)
         );
 
-        // Select a random symbol from the four-symbol pattern.
+        // Select random symbol.
         int selectedIndex = Random.Range(0, symbolsInPattern);
 
         Transform selectedSymbol = transform.GetChild(selectedIndex);
@@ -132,13 +135,27 @@ public class ReelScroller : MonoBehaviour
 
         transform.position = finalPosition;
 
-        // Store the symbol ID.
+        // Store actual selected sprite.
+        SpriteRenderer symbolRenderer =
+            selectedSymbol.GetComponent<SpriteRenderer>();
+
+        if (symbolRenderer != null)
+        {
+            ResultSprite = symbolRenderer.sprite;
+        }
+        else
+        {
+            Debug.LogError(name + ": Selected symbol has no SpriteRenderer!");
+        }
+
         ResultIndex = selectedIndex;
 
         spinning = false;
 
         Debug.Log(
-            name + " stopped on symbol ID: " + ResultIndex
+            name + " stopped on symbol ID: " + ResultIndex +
+            " | Sprite: " +
+            (ResultSprite != null ? ResultSprite.name : "NULL")
         );
     }
 }
