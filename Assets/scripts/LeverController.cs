@@ -49,23 +49,44 @@ public class LeverController : MonoBehaviour
         if (leverSprite != null)
             leverSprite.color = normalColor;
 
-        leverAnimator.SetTrigger("Pull");
+        // Play lever sound immediately on click.
+        if (leverAudio != null && leverAudio.clip != null)
+        {
+            leverAudio.PlayOneShot(leverAudio.clip);
+            Debug.Log("LEVER SOUND TRIGGERED!");
+        }
+        else
+        {
+            Debug.LogError("Lever AudioSource or AudioClip is missing!");
+        }
+
+        // Play lever animation.
+        if (leverAnimator != null)
+        {
+            leverAnimator.SetTrigger("Pull");
+        }
+        else
+        {
+            Debug.LogError("Lever Animator is missing!");
+        }
     }
 
-    // Animation Event: play lever sound.
-    public void PlayLeverSound()
-    {
-        if (leverAudio != null)
-            leverAudio.Play();
-    }
-
-    // Animation Event: start reels.
+    // Animation Event: Start slot machine reels.
     public void OnLeverPulled()
     {
-        slotMachine.SpinAll();
+        Debug.Log("LEVER EVENT FIRED!");
+
+        if (slotMachine != null)
+        {
+            slotMachine.SpinAll();
+        }
+        else
+        {
+            Debug.LogError("SlotMachine reference is missing!");
+        }
     }
 
-    // Animation Event: animation finished.
+    // Animation Event: Unlock lever after animation.
     public void OnLeverAnimationFinished()
     {
         leverBusy = false;
