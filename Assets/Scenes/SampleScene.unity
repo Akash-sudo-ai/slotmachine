@@ -618,12 +618,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9f3131d5278b5e478a3cf9012c3af86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReelScroller
-  speed: 1000
-  symbolSpacing: 2
+  speed: 100
+  symbolSpacing: 2.05
   symbolCount: 12
   symbolsInPattern: 4
   extraRotations: 2
   stopDuration: 2
+  randomStopDelay: 1
   reelWindowCenter: {fileID: 889360832}
 --- !u!1 &307071611
 GameObject:
@@ -1974,12 +1975,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9f3131d5278b5e478a3cf9012c3af86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReelScroller
-  speed: 1000
-  symbolSpacing: 2
+  speed: 100
+  symbolSpacing: 2.05
   symbolCount: 12
   symbolsInPattern: 4
   extraRotations: 2
   stopDuration: 2
+  randomStopDelay: 1
   reelWindowCenter: {fileID: 1354148072}
 --- !u!95 &802335499
 Animator:
@@ -3628,12 +3630,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9f3131d5278b5e478a3cf9012c3af86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReelScroller
-  speed: 1000
-  symbolSpacing: 2
+  speed: 100
+  symbolSpacing: 2.05
   symbolCount: 12
   symbolsInPattern: 4
   extraRotations: 2
   stopDuration: 2
+  randomStopDelay: 1
   reelWindowCenter: {fileID: 46410042}
 --- !u!95 &1339159297
 Animator:

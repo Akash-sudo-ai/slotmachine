@@ -26,20 +26,17 @@ public class SlotMachineController : MonoBehaviour
     {
         machineRunning = true;
 
-        Debug.Log("Slot machine spinning!");
+        Debug.Log("SLOT MACHINE STARTED!");
 
-        // Start all reels
         foreach (ReelScroller reel in reels)
         {
             reel.StartSpin();
         }
 
-        // Wait until all reels finish
-        bool anySpinning = true;
-
-        while (anySpinning)
+        // Wait until all reels stop.
+        while (true)
         {
-            anySpinning = false;
+            bool anySpinning = false;
 
             foreach (ReelScroller reel in reels)
             {
@@ -50,27 +47,27 @@ public class SlotMachineController : MonoBehaviour
                 }
             }
 
+            if (!anySpinning) break;
+
             yield return null;
         }
 
-        // Read the three symbol IDs
         int result1 = reels[0].ResultIndex;
         int result2 = reels[1].ResultIndex;
         int result3 = reels[2].ResultIndex;
 
         Debug.Log(
-            "Results: " + result1 + ", " +
+            "RESULTS: " + result1 + ", " +
             result2 + ", " + result3
         );
 
-        // Check whether all three symbols match
         if (result1 == result2 && result2 == result3)
         {
-            Debug.Log("JACKPOT! ALL THREE SYMBOLS MATCH!");
+            Debug.Log("JACKPOT! ALL SYMBOLS MATCH!");
         }
         else
         {
-            Debug.Log("No win. Try again!");
+            Debug.Log("NO WIN! TRY AGAIN!");
         }
 
         machineRunning = false;
