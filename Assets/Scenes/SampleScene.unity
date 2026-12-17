@@ -281,7 +281,7 @@ MonoBehaviour:
   reelSpinAudio: {fileID: 2087520312}
   resultAudio: {fileID: 1538951240}
   jackpotSound: {fileID: 8300000, guid: e93828a5a32ef264ea0b28ff2d149ef2, type: 3}
-  badLuckSound: {fileID: 0}
+  badLuckSound: {fileID: 8300000, guid: e1a0f34ac1dae3449824869f41e6a228, type: 3}
 --- !u!4 &62873732
 Transform:
   m_ObjectHideFlags: 0

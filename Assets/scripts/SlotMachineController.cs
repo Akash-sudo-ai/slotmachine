@@ -119,14 +119,14 @@ public class SlotMachineController : MonoBehaviour
         if (reelSpinAudio != null)
             reelSpinAudio.Stop();
 
-        // Get results.
+        // Get results using original ResultIndex logic.
         int result1 = reels[0].ResultIndex;
         int result2 = reels[1].ResultIndex;
         int result3 = reels[2].ResultIndex;
 
         Debug.Log("RESULTS: " + result1 + ", " + result2 + ", " + result3);
 
-        // Check jackpot.
+        // Original jackpot comparison.
         if (result1 >= 0 &&
             result1 == result2 &&
             result2 == result3)
@@ -136,7 +136,6 @@ public class SlotMachineController : MonoBehaviour
             if (jackpotText != null)
                 jackpotText.gameObject.SetActive(true);
 
-            // Play jackpot sound.
             if (resultAudio != null && jackpotSound != null)
                 resultAudio.PlayOneShot(jackpotSound);
         }
@@ -147,7 +146,6 @@ public class SlotMachineController : MonoBehaviour
             if (badLuckText != null)
                 badLuckText.gameObject.SetActive(true);
 
-            // Play bad luck sound.
             if (resultAudio != null && badLuckSound != null)
                 resultAudio.PlayOneShot(badLuckSound);
         }
