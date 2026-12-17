@@ -39,6 +39,11 @@ The player can pull the lever to start a spin. If all three reels display the sa
 - `Assets/Sounds/` – Audio assets.
 - `Build/WebGL/` – WebGL game build.
 
+## Screenshots
+
+![Gameplay](ss1.png)
+![Gameplay retry](ss2.png)
+
 ## Development Approach
 
 The project was developed using object-oriented programming principles, with separate scripts responsible for reel movement, slot machine logic, and lever interaction.
